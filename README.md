@@ -25,7 +25,8 @@ Bağlantıları güç kapalıyken yapın. Kartlar kendi USB beslemelerini kullan
 - `veri/`: 15 gerçek CSV kaydı, kayıt defteri.
 - `deney/`: deney logları, grafikler, karşılaştırma tabloları, 0.5 s alternatif model, ölçüm tabloları.
 - `deney/test_edilen_kodlar/`: Pi'de gerçek donanımla çalıştırılan özgün kod kopyaları.
-- `rapor/`: IEEE konferans formatında final raporu (PDF).
+- `rapor/`: IEEE konferans formatında final raporu ve sunum PDF dosyaları.
+
 ## Kurulum (düzenlenmiş depo)
 
 ESP-IDF terminalinde `esp32/` klasöründen `idf.py set-target esp32`, `idf.py build`, ardından uygun portla `idf.py -p COM7 flash` (COM7 yalnızca örnektir). Çalışan firmware'i sırf teslim için yeniden yüklemek gerekmez.
@@ -77,6 +78,6 @@ Ctrl+C yalnızca journal takibini sonlandırır; servisi durdurmak için `sudo s
 
 ## Deney durumu ve sınırlar
 
-Gerçek Pi'de özgün düz klasör yapısında canlı LED, UART ACK, bağlantı kesintisi sonrası toparlanma ve yeniden başlatma sonrası systemd çalışması test edilmiştir. Bu depoda dosyalar yeniden düzenlendi, yol ayarları ve günlükleme eklendi. Yeni klasör düzeni Python sözdizimi açısından kontrol edildi; fiziksel cihazda yeniden doğrulanmalıdır. Orijinal çalışan servis ve kodlar değiştirilmemiştir. UART tamamen koparsa ESP32'ye LED kapatma komutunun ulaşması garanti değildir. Kayıtlar tek oturumdan olduğundan farklı kullanıcı ve cihazlara genelleme kanıtlanmamıştır. Kayıt defterindeki kişi/not alanlarını teslimden önce doğrulayın. Kamera dosyaları büyük boyut ve kişisel içerik nedeniyle dahil edilmemiştir; ölçüm tablosu saklanmıştır. Final için ayrıca 2–3 dakikalık kesintisiz demo kaydı çekilmelidir.
+Gerçek Pi'de özgün düz klasör yapısında canlı LED, UART ACK, bağlantı kesintisi sonrası toparlanma ve yeniden başlatma sonrası systemd çalışması test edilmiştir. Bu depoda dosyalar yeniden düzenlendi, yol ayarları ve günlükleme eklendi. 21 Aralık 2026 tarihinde GitHub'dan klonlanan düzenlenmiş sürüm, gerçek Pi üzerinde 45 saniyelik canlı testte doğrulandı; üç sınıf, fiziksel LED, ACK ve CSV kaydı çalıştı. Mevcut Python sanal ortamı kullanılarak systemd servisi yeni klasöre taşındı. Pi yeniden başlatıldıktan sonra otomatik çalışma ve fiziksel LED kontrolü doğrulandı. Özgün kodlar ve eski servis yedeği saklandı. UART tamamen koparsa ESP32'ye LED kapatma komutunun ulaşması garanti değildir. Kayıtlar tek oturumdan olduğundan farklı kullanıcı ve cihazlara genelleme kanıtlanmamıştır. Kayıt defterindeki kişi/not alanlarını teslimden önce doğrulayın. Kamera dosyaları büyük boyut ve kişisel içerik nedeniyle dahil edilmemiştir; ölçüm tablosu saklanmıştır. Final yönergesi güç verilmesinden itibaren 2–3 dakikalık kesintisiz demo kaydı istemektedir.
 
 Kod ve rapor düzenleme sırasında ChatGPT desteği kullanılmıştır; donanım deneyleri ve nihai doğrulama öğrencinin sorumluluğundadır.
