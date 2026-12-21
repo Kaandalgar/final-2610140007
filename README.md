@@ -25,8 +25,7 @@ Bağlantıları güç kapalıyken yapın. Kartlar kendi USB beslemelerini kullan
 - `veri/`: 15 gerçek CSV kaydı, kayıt defteri.
 - `deney/`: deney logları, grafikler, karşılaştırma tabloları, 0.5 s alternatif model, ölçüm tabloları.
 - `deney/test_edilen_kodlar/`: Pi'de gerçek donanımla çalıştırılan özgün kod kopyaları.
-- `rapor/`: rapor, sunum ve hazırlık notları.
-
+- `rapor/`: IEEE konferans formatında final raporu (PDF).
 ## Kurulum (düzenlenmiş depo)
 
 ESP-IDF terminalinde `esp32/` klasöründen `idf.py set-target esp32`, `idf.py build`, ardından uygun portla `idf.py -p COM7 flash` (COM7 yalnızca örnektir). Çalışan firmware'i sırf teslim için yeniden yüklemek gerekmez.
