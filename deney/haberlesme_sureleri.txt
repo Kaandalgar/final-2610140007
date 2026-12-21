@@ -1,0 +1,14 @@
+okuma_komut_ms
+Olcum sayisi: 4
+Ortalama: 1.843480000047748 ms
+Medyan: 1.260662000049706 ms
+Minimum: 0.9756750000633474 ms
+Maksimum: 3.876921000028233 ms
+
+ack_ms
+Olcum sayisi: 6
+Ortalama: 3.5326870000365793 ms
+Medyan: 3.524664999986271 ms
+Minimum: 3.488684000330977 ms
+Maksimum: 3.597110000100656 ms
+

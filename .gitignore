@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+bytecode/
+esp32/build/
+.vscode/
+*.log

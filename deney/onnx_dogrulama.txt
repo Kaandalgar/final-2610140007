@@ -1,0 +1,9 @@
+Test penceresi: 177
+Random Forest dogruluk: 1.0
+ONNX dogruluk: 1.0
+Tahmin uyumu: 100.0 %
+Maksimum olasilik farki: 1.3828277589666982e-07
+Ortalama: 0.058 ms
+Medyan: 0.0574 ms
+P95: 0.0599 ms
+Maksimum: 0.0812 ms

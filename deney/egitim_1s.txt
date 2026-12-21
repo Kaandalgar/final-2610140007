@@ -1,0 +1,17 @@
+885 pencere, 28 özellik, sınıflar: ['dondurme', 'durgun', 'sallama']
+eğitim: 708 pencere, test: 177 pencere
+              precision    recall  f1-score   support
+
+    dondurme       1.00      1.00      1.00        59
+      durgun       1.00      1.00      1.00        59
+     sallama       1.00      1.00      1.00        59
+
+    accuracy                           1.00       177
+   macro avg       1.00      1.00      1.00       177
+weighted avg       1.00      1.00      1.00       177
+
+Karışıklık matrisi (satır: gerçek, sütun: tahmin):
+[[59  0  0]
+ [ 0 59  0]
+ [ 0  0 59]]
+Kaydedildi: model.onnx, etiketler.json

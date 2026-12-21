@@ -1,0 +1,15 @@
+[Unit]
+Description=F1 Yapay Zeka Hareket Siniflandirma Sistemi
+After=local-fs.target
+
+[Service]
+Type=simple
+User=kaan
+WorkingDirectory=/home/kaan/final_f1/final
+ExecStart=/home/kaan/final_f1/.venv/bin/python3 -u cikarim_final.py --tetik sallama
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

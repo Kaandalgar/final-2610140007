@@ -1,0 +1,20 @@
+Python 3.13.5
+temp=48.2'C
+throttled=0x0
+{'pencere_saniye': 0.5, 'egitim': 1487, 'test': 370, 'accuracy': 0.9972972972972973, 'macro_f1': 0.9972899281169957, 'medyan_ms': np.float64(0.3559085), 'p95_ms': np.float64(0.39378919999999995)}
+En onemli 5 ozellik:
+std_gz_dps 0.12397715707115058
+std_ay_g 0.09464362563612905
+std_gy_dps 0.09428202590482584
+max_az_g 0.07822599821198714
+std_gx_dps 0.0782162283987744
+{'pencere_saniye': 1, 'egitim': 708, 'test': 177, 'accuracy': 1.0, 'macro_f1': 1.0, 'medyan_ms': np.float64(0.3830395), 'p95_ms': np.float64(0.4258786)}
+En onemli 5 ozellik:
+std_gz_dps 0.11844222807217783
+max_az_g 0.0890058480786873
+std_ay_g 0.07984727307577069
+std_gy_dps 0.07889001445385578
+ort_a_buyukluk 0.0712014254893087
+Deney tamamlandi.
+temp=50.6'C
+throttled=0x0

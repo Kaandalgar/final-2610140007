@@ -1,0 +1,15 @@
+{'pencere_saniye': 1, 'egitim': 708, 'test': 177, 'accuracy': 1.0, 'macro_f1': 1.0, 'medyan_ms': np.float64(0.37722750000000005), 'p95_ms': np.float64(0.4141186)}
+En onemli 5 ozellik:
+std_gz_dps 0.11844222807217783
+max_az_g 0.0890058480786873
+std_ay_g 0.07984727307577069
+std_gy_dps 0.07889001445385578
+ort_a_buyukluk 0.0712014254893087
+{'pencere_saniye': 5, 'egitim': 132, 'test': 33, 'accuracy': 1.0, 'macro_f1': 1.0, 'medyan_ms': np.float64(0.468041), 'p95_ms': np.float64(0.51854735)}
+En onemli 5 ozellik:
+ort_a_buyukluk 0.1728134516062629
+std_gz_dps 0.08437104736481742
+min_gz_dps 0.08015171267419348
+ort_az_g 0.07401131061269978
+max_az_g 0.06522367402765679
+Deney tamamlandi.
