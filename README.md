@@ -1,5 +1,4 @@
-# F1 – Uçta yapay zekâ ile hareket sınıflandırma
-
+# F1 – ESP32 ve Raspberry Pi ile Uçta Yapay Zekâ Tabanlı Hareket Sınıflandırma
 İbrahim Kaan Dalğar | 2610140007 | MAKÜ – İleri Gömülü Sistemler
 
 ESP32, IMU verisini 50 Hz'de Raspberry Pi'ye aktarır. Pi'de çalışan Random Forest modelinin ONNX sürümü durgun, sallama ve döndürme hareketlerini tanır. Sallama kararı oluştuğunda ESP32'ye LED açma komutu, diğer durumlarda kapatma komutu gönderilir. İnternet bağlantısı çıkarım için gerekli değildir.
