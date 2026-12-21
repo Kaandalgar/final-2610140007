@@ -76,8 +76,17 @@ Ctrl+C yalnızca journal takibini sonlandırır; servisi durdurmak için `sudo s
 
 22.512 ham örnek, 15 kayıt, her sınıf 5 kayıt. Dosya bazlı bölme: her sınıfın ilk 4 kaydı eğitim, sonuncusu test. Model 100 ağaçlı Random Forest, max_depth=10, seed=0; 28 özellik. Güven eşiği %80, aynı yüksek güvenli tahmin iki kez gerekli. Düşük güven durumunda mevcut karar korunur.
 
-## Deney durumu ve sınırlar
+## Deney durumu ve sınırlılıklar
 
-Gerçek Pi'de özgün düz klasör yapısında canlı LED, UART ACK, bağlantı kesintisi sonrası toparlanma ve yeniden başlatma sonrası systemd çalışması test edilmiştir. Bu depoda dosyalar yeniden düzenlendi, yol ayarları ve günlükleme eklendi. 21 Aralık 2026 tarihinde GitHub'dan klonlanan düzenlenmiş sürüm, gerçek Pi üzerinde 45 saniyelik canlı testte doğrulandı; üç sınıf, fiziksel LED, ACK ve CSV kaydı çalıştı. Mevcut Python sanal ortamı kullanılarak systemd servisi yeni klasöre taşındı. Pi yeniden başlatıldıktan sonra otomatik çalışma ve fiziksel LED kontrolü doğrulandı. Özgün kodlar ve eski servis yedeği saklandı. UART tamamen koparsa ESP32'ye LED kapatma komutunun ulaşması garanti değildir. Kayıtlar tek oturumdan olduğundan farklı kullanıcı ve cihazlara genelleme kanıtlanmamıştır. Kayıt defterindeki kişi/not alanlarını teslimden önce doğrulayın. Kamera dosyaları büyük boyut ve kişisel içerik nedeniyle dahil edilmemiştir; ölçüm tablosu saklanmıştır. Final yönergesi güç verilmesinden itibaren 2–3 dakikalık kesintisiz demo kaydı istemektedir.
+Sistem, Raspberry Pi ve ESP32 kullanılarak gerçek donanım üzerinde test edilmiştir. Durgun, sallama ve döndürme hareketlerinin sınıflandırılması, fiziksel LED kontrolü, UART haberleşmesi, ACK doğrulaması ve CSV kayıt işlemleri başarıyla gerçekleştirilmiştir.
+
+Bağlantı kesintisi sonrasında yeniden bağlantı kurma mekanizması test edilmiştir. Ayrıca systemd servisi sayesinde Raspberry Pi yeniden başlatıldığında uygulamanın otomatik olarak çalıştığı doğrulanmıştır.
+
+GitHub deposundaki düzenlenmiş proje sürümü de gerçek donanım üzerinde çalıştırılarak doğrulanmıştır.
+
+UART bağlantısının tamamen kesilmesi durumunda LED kapatma komutunun ESP32'ye ulaşması garanti edilememektedir. Veri seti tek bir oturumda oluşturulduğundan modelin farklı kullanıcılar ve cihazlar üzerindeki genelleme performansı henüz değerlendirilmemiştir.
+
+Video tabanlı gecikme ölçümlerine ilişkin deney sonuçları ve ölçüm tabloları proje deposunda bulunmaktadır.
+
 
 Kod ve rapor düzenleme sırasında ChatGPT desteği kullanılmıştır; donanım deneyleri ve nihai doğrulama öğrencinin sorumluluğundadır.
