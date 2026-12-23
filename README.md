@@ -1,7 +1,8 @@
 # F1 – ESP32 ve Raspberry Pi ile Uçta Yapay Zekâ Tabanlı Hareket Sınıflandırma
+
 İbrahim Kaan Dalğar | 2610140007 | MAKÜ – İleri Gömülü Sistemler
 
-ESP32, IMU verisini 50 Hz'de Raspberry Pi'ye aktarır. Pi'de çalışan Random Forest modelinin ONNX sürümü durgun, sallama ve döndürme hareketlerini tanır. Sallama kararı oluştuğunda ESP32'ye LED açma komutu, diğer durumlarda kapatma komutu gönderilir. İnternet bağlantısı çıkarım için gerekli değildir.
+ESP32, IMU verisini 50 Hz'de Raspberry Pi'ye aktarır. Pi'de çalışan Random Forest modelinin ONNX sürümü durgun, sallama ve döndürme hareketlerini tanır. Kararlı hareket kararına göre ESP32 üzerindeki LED durgunda sönük, sallamada sürekli yanık, döndürmede yaklaşık 0.5 saniye aralıklarla yanıp söner. Mevcut UART LED açma/kapatma komutları kullanılır; ESP32 firmware'i değiştirilmemiştir. İnternet bağlantısı çıkarım için gerekli değildir.
 
 ## Donanım ve haberleşme
 
@@ -24,7 +25,7 @@ Bağlantıları güç kapalıyken yapın. Kartlar kendi USB beslemelerini kullan
 - `veri/`: 15 gerçek CSV kaydı, kayıt defteri.
 - `deney/`: deney logları, grafikler, karşılaştırma tabloları, 0.5 s alternatif model, ölçüm tabloları.
 - `deney/test_edilen_kodlar/`: Pi'de gerçek donanımla çalıştırılan özgün kod kopyaları.
-- `rapor/`: IEEE konferans formatında final raporu ve sunum PDF dosyaları.
+- `rapor/`: IEEE konferans formatında final raporu.
 
 ## Kurulum (düzenlenmiş depo)
 
@@ -38,10 +39,16 @@ python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
 pip install -r pi/gereksinimler.txt
 sudo systemctl stop yz.service  # eski servis seri portu kullanmasın
-python3 -u pi/cikarim.py --tetik sallama --sure 45
+python3 -u pi/cikarim_uc_mod.py --sure 45
 ```
 
-Durgun: LED sönük; sallama: LED yanık; döndürme: LED sönük. Ctrl+C durdurur. Alternatif: `python3 -u pi/cikarim_05s.py --tetik sallama --sure 45`.
+| Hareket | LED modu |
+|---|---|
+| Durgun | Sönük |
+| Sallama | Sürekli yanık |
+| Döndürme | Yanıp söner (yaklaşık 0.5 s açma/kapama aralığı) |
+
+Ctrl+C uygulamayı durdurur. `pi/cikarim_uc_mod.py` üç modlu 1 s ana uygulamadır. Önceki ikili LED çıkışlı sürümler `pi/cikarim.py` ve `pi/cikarim_05s.py` ölçümlerin tekrarlanabilmesi için korunmuştur; bu sürümlerde yalnızca sallama LED'i tetikler. Örnek: `python3 -u pi/cikarim_05s.py --tetik sallama --sure 45`.
 
 Ölçüm dosyalarını ve hazır modeli değiştirmemek için deneyleri depo kopyasında tekrar çalıştırın:
 
@@ -57,7 +64,8 @@ Otomatik başlatma (önce elle çalıştırmayı doğrulayın):
 ```bash
 sudo cp pi/yz.service /etc/systemd/system/yz.service
 sudo systemctl daemon-reload
-sudo systemctl enable --now yz.service
+sudo systemctl enable yz.service
+sudo systemctl restart yz.service
 sudo systemctl status yz.service --no-pager
 journalctl -u yz.service -f
 ```
@@ -66,26 +74,42 @@ Ctrl+C yalnızca journal takibini sonlandırır; servisi durdurmak için `sudo s
 
 ## Sonuçlar
 
-| Pencere | Doğruluk | Macro F1 | Test pencere | İşlem medyanı* | Uçtan uca medyanı |
-|---|---:|---:|---:|---:|---:|
-| 0.5 s | %99.73 | 0.99729 | 370 | 0.3559 ms | 406.46 ms |
-| 1 s | %100 | 1.00000 | 177 | 0.3830 ms | 985.83 ms |
+| Pencere | Doğruluk | Macro F1 | Test pencere | İşlem medyanı* |
+|---|---:|---:|---:|---:|
+| 0.5 s | %99.73 | 0.99729 | 370 | 0.3559 ms |
+| 1 s | %100 | 1.00000 | 177 | 0.3830 ms |
 
-* Özellik çıkarımı + ONNX; ayrı ölçümde yalnız ONNX medyanı 0.0574 ms. Uçtan uca sonuç, görsel hareket başlangıcından LED yanışına 10 denemenin medyanıdır. Kamera kare zamanları kullanılmıştır, sabit 240 FPS varsayılmamıştır. Ana aktarım modeli 1 s'dir; 0.5 s daha düşük gecikmeli alternatiftir.
+* Özellik çıkarımı + ONNX; ayrı ölçümde yalnız ONNX medyanı 0.0574 ms. Ana uygulama modeli 1 s'dir; 0.5 s daha kısa tahmin adımlı deneysel alternatiftir.
+
+### Son sürüm: üç LED modu (1 s pencere)
+
+23 Aralık 2026 tarihli sallama ve döndürme videolarında, her hareket için 10 tekrar incelenmiştir. Görsel hareket girişiminden (el ve sensör bölgesindeki hareket) LED'in ilk yanışına kadar geçen yaklaşık süre ölçülmüştür. Döndürmede ilk yanış sonraki yanıp sönme döngüsünün başlangıcıdır.
+
+| Ölçüt | Sallama | Döndürme |
+|---|---:|---:|
+| Minimum | 625 ms | 1601 ms |
+| Medyan | 1015 ms | 2876 ms |
+| Ortalama | 945 ms | 4162 ms |
+| Maksimum | 1321 ms | 13201 ms |
+| İlk 5 saniyede tepki | 10/10 | 8/10 |
+| Gözlenen toplam tepki | 10/10 | 10/10 |
+
+Döndürmede 5. ve 10. tekrar 5 saniyeyi aşmıştır; bu değerler istatistikten çıkarılmamıştır. İlk 5 saniye, bu deney için betimsel bir değerlendirme aralığıdır; sınıflandırma doğruluğu değildir.
+
+Özgün kare zamanları kullanılmıştır (medyan kare aralığı 4.167 ms; sıkıştırılmış video ile maksimum zaman farkı 2.084 ms). 320×180 görüntüde hareket bölgesindeki ardışık gri kare farkı, 15 kare medyan ve 0.75 eşiği ile; 41 karelik çevrede çoğunluk koşulu ile belirlenmiştir. LED başlangıcı sarı parlaklık (max(min(R,G)-B)>170), 9 kare medyan ve en az 0.1 s yanış ile belirlenmiştir. Yakın hareket parçaları 1.5 s, LED darbeleri 2 s boşluk eşiğiyle birleştirilmiş; hareket bölümleri 0.75 s üzerinde tutulmuştur. Başlangıçlar ve LED yanışları görüntüde kontrol edilmiştir. Hareket başlangıcı el yaklaşımını da içerebildiğinden ölçüm yaklaşık bir değerdir. Ham kare zamanları yerine sonuç tablosu `deney/tepki_uc_mod.csv` olarak saklanır.
 
 22.512 ham örnek, 15 kayıt, her sınıf 5 kayıt. Dosya bazlı bölme: her sınıfın ilk 4 kaydı eğitim, sonuncusu test. Model 100 ağaçlı Random Forest, max_depth=10, seed=0; 28 özellik. Güven eşiği %80, aynı yüksek güvenli tahmin iki kez gerekli. Düşük güven durumunda mevcut karar korunur.
 
 ## Deney durumu ve sınırlılıklar
 
-Sistem, Raspberry Pi ve ESP32 kullanılarak gerçek donanım üzerinde test edilmiştir. Durgun, sallama ve döndürme hareketlerinin sınıflandırılması, fiziksel LED kontrolü, UART haberleşmesi, ACK doğrulaması ve CSV kayıt işlemleri başarıyla gerçekleştirilmiştir.
+Sistem gerçek ESP32 ve Raspberry Pi donanımı üzerinde test edilmiştir. Durgun, sallama ve döndürme sınıflandırması, UART haberleşmesi, LED kontrolü, ACK doğrulaması ve CSV kayıtları gözlenmiştir.
 
-Bağlantı kesintisi sonrasında yeniden bağlantı kurma mekanizması test edilmiştir. Ayrıca systemd servisi sayesinde Raspberry Pi yeniden başlatıldığında uygulamanın otomatik olarak çalıştığı doğrulanmıştır.
+İlk sürümde bağlantı kesintisi sonrasında yeniden bağlantı kurma ve systemd ile otomatik başlatma test edilmiştir. 21 Aralık 2026 tarihinde GitHub'dan klonlanan düzenlenmiş sürüm gerçek donanım üzerinde doğrulanmıştır.
 
-GitHub deposundaki düzenlenmiş proje sürümü de gerçek donanım üzerinde çalıştırılarak doğrulanmıştır.
+23 Aralık 2026 tarihinde üç LED modlu sürüm canlı olarak denenmiş; durgun, sallama ve döndürme için farklı LED davranışları gözlenmiştir. systemd servisi bu sürüme geçirilmiş ve Raspberry Pi yeniden başlatıldıktan sonra üç karar modu günlükte doğrulanmıştır. Yeni sürümün canlı kayıtları önceki deneylerden ayrı tutulur. Eğitilmiş model, pencereleme, güven eşiği ve karar filtresi korunmuştur.
 
-UART bağlantısının tamamen kesilmesi durumunda LED kapatma komutunun ESP32'ye ulaşması garanti edilememektedir. Veri seti tek bir oturumda oluşturulduğundan modelin farklı kullanıcılar ve cihazlar üzerindeki genelleme performansı henüz değerlendirilmemiştir.
+UART bağlantısının tamamen kesilmesi durumunda LED kapatma komutunun ESP32'ye ulaşması garanti edilememektedir. Veri seti tek oturumda oluşturulduğundan farklı kullanıcı ve cihazlar üzerindeki genelleme performansı kanıtlanmamıştır. Son sürümde döndürme tepkileri bazı tekrarlarda gecikmiştir; güven eşiği ve ardışık karar filtresi olası etkenlerdir ancak eşzamanlı model kayıtları olmadan kesin neden belirlenemez.
 
-Video tabanlı gecikme ölçümlerine ilişkin deney sonuçları ve ölçüm tabloları proje deposunda bulunmaktadır.
+## Yapay zekâ kullanım beyanı
 
-
-Kod ve rapor düzenleme sırasında ChatGPT desteği kullanılmıştır; donanım deneyleri ve nihai doğrulama öğrencinin sorumluluğundadır.
+Kod geliştirme, hata ayıklama, dokümantasyon ve rapor hazırlama süreçlerinde ChatGPT desteğinden yararlanılmıştır. Donanım kurulumu, veri toplama, fiziksel deneyler ve nihai sistem doğrulaması öğrenci tarafından gerçekleştirilmiştir.
