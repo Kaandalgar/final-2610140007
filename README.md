@@ -102,13 +102,15 @@ Döndürmede 5. ve 10. tekrar 5 saniyeyi aşmıştır; bu değerler istatistikte
 
 ## Deney durumu ve sınırlılıklar
 
-Sistem gerçek ESP32 ve Raspberry Pi donanımı üzerinde test edilmiştir. Durgun, sallama ve döndürme sınıflandırması, UART haberleşmesi, LED kontrolü, ACK doğrulaması ve CSV kayıtları gözlenmiştir.
+Geliştirilen sistem, gerçek ESP32 ve Raspberry Pi donanımı üzerinde deneysel olarak doğrulanmıştır. Hareket sınıflandırma, UART haberleşmesi, LED kontrolü, ACK doğrulaması, CSV kayıt mekanizması ve otomatik başlatma işlevleri test edilmiştir.
 
-İlk sürümde bağlantı kesintisi sonrasında yeniden bağlantı kurma ve systemd ile otomatik başlatma test edilmiştir. 21 Aralık 2026 tarihinde GitHub'dan klonlanan düzenlenmiş sürüm gerçek donanım üzerinde doğrulanmıştır.
+Çalışmanın temel sınırlılığı, veri setinin tek bir kullanıcı ve deney düzeneği üzerinden oluşturulmuş olmasıdır. Bu nedenle modelin farklı kullanıcılar, sensör konumlandırmaları ve hareket karakteristikleri karşısındaki genellenebilirliği henüz değerlendirilmemiştir.
 
-23 Aralık 2026 tarihinde üç LED modlu sürüm canlı olarak denenmiş; durgun, sallama ve döndürme için farklı LED davranışları gözlenmiştir. systemd servisi bu sürüme geçirilmiş ve Raspberry Pi yeniden başlatıldıktan sonra üç karar modu günlükte doğrulanmıştır. Yeni sürümün canlı kayıtları önceki deneylerden ayrı tutulur. Eğitilmiş model, pencereleme, güven eşiği ve karar filtresi korunmuştur.
+Uçtan uca gecikme ölçümleri, yüksek kare hızlı video kayıtları üzerinden gerçekleştirilmiştir. Hareket başlangıcının görsel olarak belirlenmesi ve hareketlerin manuel uygulanması, ölçümlerde belirli düzeyde belirsizlik oluşturmaktadır.
 
-UART bağlantısının tamamen kesilmesi durumunda LED kapatma komutunun ESP32'ye ulaşması garanti edilememektedir. Veri seti tek oturumda oluşturulduğundan farklı kullanıcı ve cihazlar üzerindeki genelleme performansı kanıtlanmamıştır. Son sürümde döndürme tepkileri bazı tekrarlarda gecikmiştir; güven eşiği ve ardışık karar filtresi olası etkenlerdir ancak eşzamanlı model kayıtları olmadan kesin neden belirlenemez.
+Döndürme hareketindeki tepki süresi değişkenliğinin sınıflandırma güven eşiği ve ardışık karar mekanizmasıyla ilişkili olabileceği değerlendirilmektedir. Bununla birlikte, söz konusu ilişkinin doğrulanması için eşzamanlı model çıktılarıyla desteklenen ek deneylere ihtiyaç bulunmaktadır.
+
+UART bağlantısının tamamen kesilmesi durumunda çıkış kontrolünün sürekliliği garanti edilememektedir. Gelecek çalışmalarda daha kapsamlı veri setlerinin oluşturulması, karar mekanizmasının optimize edilmesi ve ESP32 tarafında bağımsız bir güvenli çıkış mekanizmasının geliştirilmesi hedeflenebilir.
 
 ## Yapay zekâ kullanım beyanı
 
